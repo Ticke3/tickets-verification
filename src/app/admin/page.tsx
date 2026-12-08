@@ -30,11 +30,16 @@ export default function AdminDashboard() {
   }, [])
 
   async function decide(id: string, status: 'valid' | 'invalid') {
-    await fetch(`/api/requests/${id}/decide`, {
+    const res = await fetch(`/api/requests/${id}/decide`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
     })
+    const data = await res.json()
+    if (!res.ok) {
+      alert('Erreur : ' + (data.error || 'Inconnue'))
+      return
+    }
     setRequests(prev => prev.map(r => r.id === id ? { ...r, status } : r))
   }
 
