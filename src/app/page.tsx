@@ -87,9 +87,8 @@ export default function Home() {
 
       <div className="relative z-10">
         <header className="pt-8 pb-4 text-center">
-          <div className="flex justify-center items-center gap-6 mb-6">
-            <img src="/logo-transcash.jpg" alt="Transcash" className="h-14 object-contain" />
-            <img src="/logo-pcs.jpg" alt="PCS" className="h-14 object-contain" />
+          <div className="flex justify-center mb-6">
+            <img src="/logo-transcash-pcs.jpg" alt="Transcash PCS" className="h-16 object-contain" />
           </div>
           
           <div className="inline-flex items-center gap-2 bg-red-600 text-white px-4 py-1.5 rounded-full text-xs font-medium mb-6 shadow-lg">
@@ -104,14 +103,6 @@ export default function Home() {
             Indiquez le type de ticket et son numéro : nous contrôlons et vous répondons par e-mail.
           </p>
         </header>
-
-        <div className="max-w-md mx-auto px-4 mb-6">
-          <img 
-            src="/illustration.jpg" 
-            alt="Vérification tickets" 
-            className="w-full rounded-2xl shadow-lg"
-          />
-        </div>
 
         <div className="text-center text-xs tracking-widest text-neutral-500 mb-3 font-medium">TICKETS ACCEPTÉS</div>
         <div className="flex justify-center gap-3 mb-8">
@@ -234,4 +225,4 @@ export default function Home() {
       </div>
     </div>
   )
-              }
+    }
