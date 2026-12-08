@@ -88,7 +88,7 @@ export default function Home() {
       <div className="relative z-10">
         <header className="pt-8 pb-4 text-center">
           <div className="flex justify-center mb-6">
-            <img src="/logo-transcash-pcs.jpg" alt="Transcash PCS" className="h-16 object-contain" />
+            <img src="/grok_1794911559286.jpg" alt="Transcash PCS" className="h-16 object-contain" />
           </div>
           
           <div className="inline-flex items-center gap-2 bg-red-600 text-white px-4 py-1.5 rounded-full text-xs font-medium mb-6 shadow-lg">
@@ -225,4 +225,4 @@ export default function Home() {
       </div>
     </div>
   )
-    }
+}
