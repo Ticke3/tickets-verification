@@ -6,11 +6,11 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params
     const { status } = await request.json()
-    const id = params.id
 
     if (!['valid', 'invalid'].includes(status)) {
       return NextResponse.json({ error: 'Statut invalide' }, { status: 400 })
