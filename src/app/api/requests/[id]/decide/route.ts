@@ -21,33 +21,33 @@ export async function POST(
       process.env.SUPABASE_SERVICE_ROLE_KEY!
     )
 
-    const { data: req, error: fetchError } = await admin
-      .from('requests')
-      .select('*')
-      .eq('id', id)
-      .single()
-
-    if (fetchError || !req) {
-      return NextResponse.json({ error: 'Demande introuvable' }, { status: 404 })
-    }
-
-    await admin
+    const { data: updated, error: updateError } = await admin
       .from('requests')
       .update({ status, decided_at: new Date().toISOString() })
       .eq('id', id)
+      .select()
+      .single()
+
+    if (updateError) {
+      return NextResponse.json({ error: updateError.message }, { status: 500 })
+    }
+
+    if (!updated) {
+      return NextResponse.json({ error: 'Aucune ligne mise à jour' }, { status: 404 })
+    }
 
     const isValid = status === 'valid'
     await resend.emails.send({
       from: 'Vérification Tickets <onboarding@resend.dev>',
-      to: req.email,
+      to: updated.email,
       subject: isValid ? 'Votre ticket est valide' : 'Votre ticket n’est pas valide',
       html: `
         <div style="font-family: sans-serif; max-width: 500px; margin: 0 auto; background: #111; color: #fff; padding: 24px; border-radius: 12px;">
           <h2 style="color: ${isValid ? '#34d399' : '#ef4444'};">
             ${isValid ? 'Ticket valide' : 'Ticket non valide'}
           </h2>
-          <p>Type : <strong>${req.type}</strong></p>
-          <p>Numéro : <strong>${req.number}</strong></p>
+          <p>Type : <strong>${updated.type}</strong></p>
+          <p>Numéro : <strong>${updated.number}</strong></p>
           <p style="margin-top: 16px;">
             ${isValid 
               ? 'Votre ticket a été vérifié et est valide.' 
